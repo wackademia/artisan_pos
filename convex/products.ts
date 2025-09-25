@@ -102,6 +102,8 @@ export const create = mutation({
     quantity: v.number(),
     featured: v.optional(v.boolean()),
     artistNotes: v.optional(v.string()),
+    sku: v.optional(v.string()),
+    minStockLevel: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     // Check if user is admin
@@ -109,10 +111,13 @@ export const create = mutation({
       throw new Error("Only admins can create products");
     }
     
-    return await ctx.db.insert("products", {
+    const productId = await ctx.db.insert("products", {
       ...args,
       inStock: args.quantity > 0,
+      lastRestocked: Date.now(),
     });
+    
+    return productId;
   },
 });
 
@@ -131,6 +136,8 @@ export const update = mutation({
     quantity: v.number(),
     featured: v.optional(v.boolean()),
     artistNotes: v.optional(v.string()),
+    sku: v.optional(v.string()),
+    minStockLevel: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     // Check if user is admin

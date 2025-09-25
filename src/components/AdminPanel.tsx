@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { Id } from "../../convex/_generated/dataModel";
+import InventoryManager from "./InventoryManager";
 
 export default function AdminPanel() {
   const isAdmin = useQuery(api.auth.isAdmin);
@@ -27,6 +28,7 @@ export default function AdminPanel() {
   const [isEditing, setIsEditing] = useState(false);
   const [newMaterial, setNewMaterial] = useState("");
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [showInventoryManager, setShowInventoryManager] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target as HTMLInputElement;
@@ -191,7 +193,15 @@ export default function AdminPanel() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8 text-center">Admin Panel</h1>
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-bold">Admin Panel</h1>
+        <button
+          onClick={() => setShowInventoryManager(true)}
+          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors"
+        >
+          Manage Inventory
+        </button>
+      </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Product Form */}
@@ -457,6 +467,11 @@ export default function AdminPanel() {
           </div>
         </div>
       </div>
+      
+      {/* Inventory Manager Modal */}
+      {showInventoryManager && (
+        <InventoryManager onClose={() => setShowInventoryManager(false)} />
+      )}
     </div>
   );
 }

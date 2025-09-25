@@ -23,5 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
+# Environment variables
+.env
+
 # Ignored for the template, you probably want to remove it:
 package-lock.json

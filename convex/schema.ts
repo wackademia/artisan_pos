@@ -21,6 +21,10 @@ const applicationTables = {
     quantity: v.number(),
     featured: v.optional(v.boolean()),
     artistNotes: v.optional(v.string()),
+    qrCode: v.optional(v.string()),
+    sku: v.optional(v.string()),
+    minStockLevel: v.optional(v.number()),
+    lastRestocked: v.optional(v.number()),
   })
     .index("by_category", ["category"])
     .index("by_featured", ["featured"])
@@ -75,6 +79,47 @@ const applicationTables = {
     description: v.string(),
     imageId: v.optional(v.id("_storage")),
   }),
+
+  inventoryTransactions: defineTable({
+    productId: v.id("products"),
+    type: v.union(
+      v.literal("sale"),
+      v.literal("restock"),
+      v.literal("adjustment"),
+      v.literal("return")
+    ),
+    quantity: v.number(),
+    previousQuantity: v.number(),
+    newQuantity: v.number(),
+    source: v.union(
+      v.literal("pos"),
+      v.literal("website"),
+      v.literal("manual")
+    ),
+    userId: v.optional(v.id("users")),
+    notes: v.optional(v.string()),
+    timestamp: v.number(),
+  })
+    .index("by_product", ["productId"])
+    .index("by_timestamp", ["timestamp"]),
+
+  posSales: defineTable({
+    items: v.array(v.object({
+      productId: v.id("products"),
+      quantity: v.number(),
+      price: v.number(),
+      productName: v.string(),
+    })),
+    totalAmount: v.number(),
+    paymentMethod: v.union(
+      v.literal("cash"),
+      v.literal("card"),
+      v.literal("digital")
+    ),
+    cashierId: v.optional(v.id("users")),
+    timestamp: v.number(),
+  })
+    .index("by_timestamp", ["timestamp"]),
 };
 
 export default defineSchema({

@@ -8,13 +8,15 @@ interface HeaderProps {
   onViewCatalog: () => void;
   onViewCart: () => void;
   onViewAdmin?: () => void;
+  onViewPOS?: () => void;
 }
 
 export function Header({ 
   onViewHome, 
   onViewCatalog, 
   onViewCart,
-  onViewAdmin
+  onViewAdmin,
+  onViewPOS
 }: HeaderProps) {
   const isAdmin = useQuery(api.auth.isAdmin);
   return (
@@ -48,6 +50,14 @@ export function Header({
                   className="font-sans text-sm uppercase tracking-wider text-charcoal hover:text-sage transition-colors"
                 >
                   Admin
+                </button>
+              )}
+              {isAdmin && onViewPOS && (
+                <button 
+                  onClick={onViewPOS}
+                  className="font-sans text-sm uppercase tracking-wider text-charcoal hover:text-sage transition-colors"
+                >
+                  POS
                 </button>
               )}
               <button 

@@ -14,10 +14,11 @@ import { ProductCatalog } from "./components/ProductCatalog";
 import { Cart } from "./components/Cart";
 import { ProductDetail } from "./components/ProductDetail";
 import AdminPanel from "./components/AdminPanel";
+import POSSystem from "./components/POSSystem";
 import { Id } from "../convex/_generated/dataModel";
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<'home' | 'catalog' | 'cart' | 'product' | 'admin'>('home');
+  const [currentView, setCurrentView] = useState<'home' | 'catalog' | 'cart' | 'product' | 'admin' | 'pos'>('home');
   const [selectedProductId, setSelectedProductId] = useState<Id<"products"> | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const isAdmin = useQuery(api.auth.isAdmin);
@@ -39,6 +40,7 @@ export default function App() {
         onViewCatalog={() => handleViewCatalog()}
         onViewCart={() => setCurrentView('cart')}
         onViewAdmin={() => setCurrentView('admin')}
+        onViewPOS={() => setCurrentView('pos')}
       />
       
       <main className="flex-1">
@@ -103,6 +105,10 @@ function Content({
   
   if (currentView === 'admin') {
     return <AdminPanel />;
+  }
+
+  if (currentView === 'pos') {
+    return <POSSystem />;
   }
 
   if (currentView === 'catalog') {
